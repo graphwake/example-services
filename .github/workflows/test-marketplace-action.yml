@@ -1,0 +1,21 @@
+# Temporary: tries graphwake/openapi-breaking-change-alerts@v1 on a pull request that will not be merged.
+name: Try the Marketplace action
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+  pull-requests: write # for the pull request comment
+
+jobs:
+  api-spec:
+    runs-on: ubuntu-latest
+    environment: prod # GRAPHWAKE_KEY is a secret of this environment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: graphwake/openapi-breaking-change-alerts@v1
+        with:
+          spec: services/orders/openapi.json
+          key: ${{ secrets.GRAPHWAKE_KEY }}

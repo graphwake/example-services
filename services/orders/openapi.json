@@ -243,16 +243,12 @@
         "type": "object",
         "required": [
           "id",
-          "customerId",
           "status",
           "lines",
           "total"
         ],
         "properties": {
           "id": {
-            "type": "string"
-          },
-          "customerId": {
             "type": "string"
           },
           "status": {
